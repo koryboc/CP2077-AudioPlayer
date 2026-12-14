@@ -118,7 +118,7 @@ As a special case in `Play`, passing `startPos = -1` marks `path` as a **stream 
 ## Requirements
 
 ### For users
-- [Cyberpunk 2077](https://www.gog.com/de/game/cyberpunk_2077) (version 2.31)
+- [Cyberpunk 2077](https://www.gog.com/de/game/cyberpunk_2077) (version 2.51)
 - [RED4ext](https://github.com/wopss/RED4ext) (loader)
 - [FMOD Core runtime](https://www.fmod.com/download) — `fmod.dll` is shipped next to the plugin DLL
 
@@ -279,7 +279,7 @@ Key entries:
 
 ## Versioning
 
-- Targets the **latest** RED4ext loader/SDK and current game build.
+- Targets the latest RED4ext loader/SDK. The plugin declares itself patch-independent, so game updates do not require a rebuild.
 - The FMOD Core API is binary-stable across minor revisions; any recent 2.x runtime works.
 
 ---

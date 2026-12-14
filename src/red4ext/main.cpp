@@ -359,7 +359,7 @@ namespace
     ///   Int32 GetSongLength(String path)
     /// \param frame Reads [path], advances code.
     /// \param out Destination for length in ms.
-    void RS_GetSongLength(IScriptable*, CStackFrame* frame, int32_t* out, int64_t)
+    void RS_GetSongLength(IScriptable*, CStackFrame* frame, int32_t* out, const rtti::IType*)
     {
         CString path;
         GetParameter(frame, &path);
@@ -374,7 +374,7 @@ namespace
     /// REDscript wrapper for:
     ///   Play(Int32 channelID, String path, Int32 startPos, Float volume, Float fade)
     /// \param frame Reads [channelID, path, startPos, volume, fade], advances code.
-    void RS_Play(IScriptable*, CStackFrame* frame, void*, int64_t)
+    void RS_Play(IScriptable*, CStackFrame* frame, void*, const rtti::IType*)
     {
         int32_t id = 0;
         CString path;
@@ -394,7 +394,7 @@ namespace
     /// REDscript wrapper for:
     ///   Stop(Int32 channelID)
     /// \param frame Reads [channelID], advances code.
-    void RS_Stop(IScriptable*, CStackFrame* frame, void*, int64_t)
+    void RS_Stop(IScriptable*, CStackFrame* frame, void*, const rtti::IType*)
     {
         int32_t id = 0;
         GetParameter(frame, &id);
@@ -405,7 +405,7 @@ namespace
     /// REDscript wrapper for:
     ///   SetVolume(Int32 channelID, Float volume)
     /// \param frame Reads [channelID, volume], advances code.
-    void RS_SetVolume(IScriptable*, CStackFrame* frame, void*, int64_t)
+    void RS_SetVolume(IScriptable*, CStackFrame* frame, void*, const rtti::IType*)
     {
         int32_t id = 0;
         float volume = 1.0f;
@@ -561,7 +561,7 @@ RED4EXT_C_EXPORT void RED4EXT_CALL Query(RED4ext::v1::PluginInfo* info)
     info->name = L"AudioPlayer";
     info->author = L"koryboc";
     info->version = RED4EXT_V1_SEMVER(AUDIOPLAYER_VERSION_MAJOR, AUDIOPLAYER_VERSION_MINOR, AUDIOPLAYER_VERSION_PATCH);
-    info->runtime = RED4EXT_V1_RUNTIME_VERSION_LATEST;
+    info->runtime = RED4EXT_V1_RUNTIME_VERSION_INDEPENDENT;
     info->sdk = RED4EXT_V1_SDK_VERSION_CURRENT;
 }
 
