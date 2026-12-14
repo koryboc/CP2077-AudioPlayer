@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <type_traits>
 
 #include <Windows.h>
 
@@ -81,6 +82,9 @@ public:
     RefCnt* refCount;
 
 protected:
+    template<typename U>
+    friend class SharedPtrBase;
+
     constexpr SharedPtrBase() noexcept
         : instance(nullptr)
         , refCount(nullptr)
@@ -93,7 +97,9 @@ protected:
         std::swap(refCount, aOther.refCount);
     }
 
-    void CopyConstructFrom(const SharedPtrBase& aOther) noexcept
+    template<typename U>
+    requires std::is_convertible_v<U*, T*>
+    void CopyConstructFrom(const SharedPtrBase<U>& aOther) noexcept
     {
         aOther.IncRef();
         instance = aOther.instance;
@@ -112,7 +118,9 @@ protected:
         return false;
     }
 
-    void MoveConstructFrom(SharedPtrBase& aOther) noexcept
+    template<typename U>
+    requires std::is_convertible_v<U*, T*>
+    void MoveConstructFrom(SharedPtrBase<U>& aOther) noexcept
     {
         instance = aOther.instance;
         refCount = aOther.refCount;
@@ -288,6 +296,20 @@ public:
         {
             BaseType::Destroy();
         }
+    }
+
+    template<typename U>
+    requires std::is_convertible_v<T*, U*>
+    operator const SharedPtr<U>&() const noexcept
+    {
+        return *reinterpret_cast<const SharedPtr<U>*>(this);
+    }
+
+    template<typename U>
+    requires std::is_convertible_v<T*, U*>
+    operator SharedPtr<U>&() & noexcept
+    {
+        return *reinterpret_cast<SharedPtr<U>*>(this);
     }
 
     SharedPtr& operator=(const SharedPtr& aRhs) noexcept

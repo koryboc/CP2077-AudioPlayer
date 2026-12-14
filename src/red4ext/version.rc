@@ -2,10 +2,12 @@
 
 #include "winres.h"
 
-#define VER_FILEVERSION             2,5,0,0
-#define VER_FILEVERSION_STR         "2.5.0\0"
-#define VER_PRODUCTVERSION          2,5,0,0
-#define VER_PRODUCTVERSION_STR      "2.5.0\0"
+// AUDIOPLAYER_VERSION_* come from the project version in CMakeLists.txt, AUDIOPLAYER_BUILD_* from the
+// build time.
+#define VER_FILEVERSION         AUDIOPLAYER_VERSION_MAJOR,AUDIOPLAYER_VERSION_MINOR,AUDIOPLAYER_VERSION_PATCH,0
+#define VER_FILEVERSION_STR     AUDIOPLAYER_VERSION_STR "." AUDIOPLAYER_BUILD_STAMP_STR
+#define VER_PRODUCTVERSION      VER_FILEVERSION
+#define VER_PRODUCTVERSION_STR  AUDIOPLAYER_VERSION_STR
 
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 
@@ -26,7 +28,7 @@ BEGIN
       VALUE "FileDescription", "AudioPlayer RED4ext plugin\0"
       VALUE "FileVersion", VER_FILEVERSION_STR
       VALUE "InternalName", "AudioPlayer\0"
-      VALUE "LegalCopyright", L"Copyright \x00AE Roy Bock 2026\0"
+      VALUE "LegalCopyright", L"Copyright \x00AE Roy Bock " AUDIOPLAYER_BUILD_YEAR_STR
       VALUE "OriginalFilename", "AudioPlayer.dll\0"
       VALUE "ProductName", "AudioPlayer\0"
       VALUE "ProductVersion", VER_PRODUCTVERSION_STR

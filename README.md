@@ -153,7 +153,6 @@ cp2077-audio-player/
   CMakeLists.txt
   build.sh                 (Linux cross-compile driver)
   xwin-toolchain.cmake     (clang-cl + lld-link + xwin paths)
-  patch-submodule.sh       (RTTI case-sensitivity fix for RED4ext.SDK)
   deps/
     red4ext.sdk/           (RED4ext.SDK submodule)
     fmod/                  (FMOD Core API — place `api/core` here)
@@ -165,7 +164,6 @@ cp2077-audio-player/
 ### Setup
 ```bash
 git submodule update --init --recursive
-./patch-submodule.sh   # fix RTTI case-sensitivity in RED4ext.SDK
 ```
 
 ### Obtain the FMOD Core API
@@ -230,7 +228,7 @@ Regardless of the option chosen, CMake resolves:
 ```bash
 ./build.sh                  # Release
 BUILD_TYPE=Debug ./build.sh
-./build.sh clean            # clean + rebuild
+./build.sh --clean          # clean + rebuild
 ```
 
 ### Build (Windows)
@@ -247,7 +245,7 @@ Artifact: `bin/red4ext/plugins/AudioPlayer/AudioPlayer.dll` (+ `fmod.dll` copied
 
 Four hurdles solved:
 
-1. **Case-sensitive filesystem**: RED4ext.SDK upstream includes `<RED4ext/rtti/...>` while the on-disk directory is `RTTI/`. `patch-submodule.sh` rewrites the lowercase paths in-tree.
+1. **Case-sensitive filesystem**: RED4ext.SDK upstream includes `<RED4ext/rtti/...>` while the on-disk directory is `RTTI/`. `build.sh` maps such includes to symlinks in `build/sdk-case-fix`, so the submodule stays untouched.
 2. **MSVC ABI**: `clang-cl` with `--target=x86_64-pc-windows-msvc` plus xwin CRT/SDK paths in `xwin-toolchain.cmake`.
 3. **Windows macro collisions**: `NOMINMAX` is set globally; `min()`/`max()` macro calls from the original were rewritten to `std::min` / `std::max` with explicit types.
 4. **FMOD runtime**: only a Windows prebuilt exists — referenced as an `IMPORTED` target (`fmod_vc.lib` at link time, `fmod.dll` copied next to the plugin DLL at runtime).

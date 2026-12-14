@@ -29,6 +29,11 @@
 #include <vector>
 #include <Windows.h>
 
+// AUDIOPLAYER_VERSION_* come from the project version in CMakeLists.txt.
+#ifndef AUDIOPLAYER_VERSION_STR
+#error "AUDIOPLAYER_VERSION_STR is not defined, build through CMake"
+#endif
+
 /// Native audio playback utility exposed to REDscript / CET.
 /// Thin wrapper around FMOD Core providing async streamed playback on a
 /// pool of logical channels.
@@ -555,7 +560,7 @@ RED4EXT_C_EXPORT void RED4EXT_CALL Query(RED4ext::v1::PluginInfo* info)
 {
     info->name = L"AudioPlayer";
     info->author = L"koryboc";
-    info->version = RED4EXT_V1_SEMVER(2, 5, 0);
+    info->version = RED4EXT_V1_SEMVER(AUDIOPLAYER_VERSION_MAJOR, AUDIOPLAYER_VERSION_MINOR, AUDIOPLAYER_VERSION_PATCH);
     info->runtime = RED4EXT_V1_RUNTIME_VERSION_LATEST;
     info->sdk = RED4EXT_V1_SDK_VERSION_CURRENT;
 }
